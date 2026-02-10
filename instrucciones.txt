@@ -1,0 +1,36 @@
+1) Abrir bash
+2) jupyter notebook
+3) Buscar carpeta 'convertor'
+4) En esa carpeta poner dentro de una carpeta las imágenes a convertir
+5) Indicar en 'programita' carpeta de entrada y de salida
+6) Para cerrar jupyter notebook, ir a Bush y hacer Ctrl + C
+7) Para salir de bash Escribir Exit
+pum
+
+from PIL import Image
+import os
+
+def convertir_y_comprimir_imagenes(carpeta_entrada, carpeta_salida):
+    if not os.path.exists(carpeta_salida):
+        os.makedirs(carpeta_salida)
+
+    for archivo in os.listdir(carpeta_entrada):
+        if archivo.lower().endswith(('.png', '.jpg', '.jpeg')):
+            ruta_entrada = os.path.join(carpeta_entrada, archivo)
+            nombre_sin_extension, _ = os.path.splitext(archivo)
+            ruta_salida = os.path.join(carpeta_salida, nombre_sin_extension + '.webp')
+
+            # Abrir la imagen
+            with Image.open(ruta_entrada) as img:
+                # Comprimir y convertir a WEBP
+                img.save(ruta_salida, format='WEBP', quality=85, optimize=True)
+
+            print(f'Imagen convertida y comprimida: {archivo} -> {os.path.basename(ruta_salida)}')
+
+# Ruta de la carpeta que contiene las imágenes PNG y JPG
+carpeta_entrada = 'cpreno'
+
+# Ruta de la carpeta donde se guardarán las imágenes WEBP
+carpeta_salida = 'cpreno2'
+
+convertir_y_comprimir_imagenes(carpeta_entrada, carpeta_salida)
